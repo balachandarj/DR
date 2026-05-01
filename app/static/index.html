@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DR Severity Classifier</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<header>
+  <div class="header-center">
+    <h1>Diabetic Retinopathy Severity Classifier</h1>
+    <p>AI-powered retinal fundus image analysis · DenseNet201 Transfer Learning</p>
+  </div>
+  <div class="header-dev">
+    <span class="dev-label">Developed By</span>
+    <span class="dev-name">Balachandar Jeganathan</span>
+  </div>
+</header>
+
+<div class="disclaimer">
+  ⚠️ For research and educational purposes only. Not a substitute for professional medical diagnosis.
+</div>
+
+<main>
+
+  <!-- Upload card -->
+  <div class="card" id="upload-card">
+    <h2>Upload Retinal Images</h2>
+
+    <!-- Hidden file input — triggered by buttons and drop zone -->
+    <input type="file" id="file-input" accept="image/*" multiple style="display:none" />
+
+    <div id="drop-zone">
+      <div class="icon">🔬</div>
+      <p>Drag &amp; drop fundus images here</p>
+      <span>PNG, JPG, JPEG · Max 10 MB each</span>
+      <button type="button" id="browse-btn" class="btn btn-browse">
+        Browse Files
+      </button>
+    </div>
+
+    <!-- Queued files list -->
+    <div id="file-list"></div>
+
+    <button type="button" id="add-more-btn" class="btn btn-secondary" style="display:none; margin-top:.75rem; width:100%;">
+      + Add More Images
+    </button>
+
+    <div id="error-box"></div>
+
+    <button id="analyze-btn" class="btn btn-primary" disabled>
+      Analyze Images
+    </button>
+  </div>
+
+  <!-- Progress indicator -->
+  <div id="spinner">
+    <div class="spin-ring"></div>
+    <span id="spinner-text">Analyzing…</span>
+  </div>
+
+  <!-- Results section -->
+  <div id="results-section" style="display:none; width:100%;">
+    <div class="results-header">
+      <span id="results-summary"></span>
+      <div class="results-actions">
+        <button id="report-btn" class="btn btn-report btn-inline" style="display:none;">
+          Download Report
+        </button>
+        <button id="reset-btn" class="btn btn-secondary btn-inline">
+          Clear &amp; Upload More
+        </button>
+      </div>
+    </div>
+    <div id="results-grid"></div>
+  </div>
+
+</main>
+
+<footer>
+  DenseNet201 · ImageNet Transfer Learning · 5-class DR severity classification
+  &nbsp;·&nbsp; © 2026 Balachandar Jeganathan
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

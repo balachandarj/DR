@@ -1,0 +1,41 @@
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Model weights — ignore all except the best phase-1 model for deployment
+models/*
+!models/dr_model_best.h5
+*.keras
+*.pb
+*.ckpt
+
+# Dataset (large, re-downloadable from Kaggle)
+data/
+
+# Training outputs and logs
+outputs/
+*.log
+
+# Kaggle credentials
+.kaggle/
+kaggle.json
+
+# macOS
+.DS_Store
+.AppleDouble
+
+# VS Code
+.vscode/
+
+# Environment variables
+.env
+*.env
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
